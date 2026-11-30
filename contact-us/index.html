@@ -228,7 +228,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 					<div class="wpforms-container " id="wpforms-7"><form class="tpp-contact" action="/api/contact" method="post" novalidate>
 <div class="tpp-field"><label for="tpp-name">Your name <span>*</span></label><input id="tpp-name" type="text" name="name" autocomplete="name" placeholder="Enter your name" required></div>
 <div class="tpp-field"><label for="tpp-email">Email address <span>*</span></label><input id="tpp-email" type="email" name="email" autocomplete="email" placeholder="Enter your email address" required></div>
-<div class="tpp-field"><label for="tpp-phone">Phone number <small>(optional)</small></label><input id="tpp-phone" type="tel" name="phone" autocomplete="tel" placeholder="e.g. 2505550123" inputmode="numeric" pattern="[0-9]*"></div>
+<div class="tpp-field"><label for="tpp-phone">Phone number <small>(optional)</small></label><input id="tpp-phone" type="tel" name="phone" autocomplete="tel" placeholder="e.g. (250) 555-0123" inputmode="tel"></div>
 <div class="tpp-field"><label for="tpp-subject">Subject <small>(optional)</small></label><input id="tpp-subject" type="text" name="subject" placeholder="What can we help with?"></div>
 <div class="tpp-field"><label for="tpp-message">Your message <span>*</span></label><textarea id="tpp-message" name="message" rows="5" placeholder="Tell us about your project..." required></textarea></div>
 <div class="tpp-turnstile"></div>
@@ -479,7 +479,6 @@ e.preventDefault();e.stopImmediatePropagation();clearError();
 const data=new FormData(form),name=String(data.get('name')||'').trim(),email=String(data.get('email')||'').trim(),phone=String(data.get('phone')||'').trim(),message=String(data.get('message')||'').trim();
 if(!name){showError('Please enter your name.',form.elements.namedItem('name'));return;}
 if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){showError('Please enter a valid email address.',form.elements.namedItem('email'));return;}
-if(phone&&!/^[0-9]+$/.test(phone)){showError('Please enter digits only in the phone number field, or leave it blank.',form.elements.namedItem('phone'));return;}
 if(!message){showError('Please enter a message.',form.elements.namedItem('message'));return;}
 const token=widgetId!==null&&window.turnstile?window.turnstile.getResponse(widgetId):'';
 if(!token){showError('Please complete the spam protection check.');return;}

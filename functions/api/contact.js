@@ -17,7 +17,6 @@ export async function onRequestPost({request,env}){
   if(!message)return json({ok:false,error:"Please enter a message."},400);
   if(!email&&!phone)return json({ok:false,error:"Please provide an email or phone number."},400);
   if(!validEmail)return json({ok:false,error:"Please enter a valid email address."},400);
-  if(phone&&!/^[0-9]+$/.test(phone))return json({ok:false,error:"Please enter digits only in the phone number field, or leave it blank."},400);
   const token=clean(data.get("cf-turnstile-response"),4096);
   if(!token)return json({ok:false,error:"Please complete the spam protection check."},400);
   let verified;
@@ -35,7 +34,7 @@ export async function onRequestPost({request,env}){
   const submittedAt=new Date().toLocaleString("en-CA",{timeZone:"America/Toronto",dateStyle:"medium",timeStyle:"short"})+" ET";
   const actions=[];
   if(email)actions.push('<td class="action-cell" style="padding:0 10px 10px 0;"><a class="action-link" href="'+escapeHtml("mailto:"+email+"?subject="+encodeURIComponent("Re: The Peoples Painter inquiry"))+'" style="display:inline-block;padding:15px 23px;border-radius:8px;background:#3268e9;color:#ffffff;font-size:14px;font-weight:700;text-decoration:none;">Reply by email &rarr;</a></td>');
-  if(phone)actions.push('<td class="action-cell" style="padding:0 0 10px;"><a class="action-link" href="'+escapeHtml("tel:"+dialablePhone)+'" style="display:inline-block;padding:15px 23px;border-radius:8px;background:#16845b;color:#ffffff;font-size:14px;font-weight:700;text-decoration:none;">Call customer &rarr;</a></td>');
+  if(dialablePhone && /[0-9]/.test(dialablePhone))actions.push('<td class="action-cell" style="padding:0 0 10px;"><a class="action-link" href="'+escapeHtml("tel:"+dialablePhone)+'" style="display:inline-block;padding:15px 23px;border-radius:8px;background:#16845b;color:#ffffff;font-size:14px;font-weight:700;text-decoration:none;">Call customer &rarr;</a></td>');
   const contactActionsHtml='<table role="presentation" class="action-table" cellpadding="0" cellspacing="0" border="0"><tr class="action-row">'+actions.join("")+'</tr></table>';
   const values={BUSINESS_NAME:"The Peoples Painter",WEBSITE_NAME:"thepeoplespainter.org",CUSTOMER_NAME:name,CUSTOMER_EMAIL:email||"Not provided",CUSTOMER_PHONE:phone||"Not provided",SUBJECT:subject,MESSAGE_HTML:message, SUBMITTED_AT:submittedAt,REPLY_TO_URL:"mailto:"+encodeURIComponent(email)+"?subject="+encodeURIComponent("Re: The Peoples Painter inquiry")};
   const html=EMAIL_TEMPLATE.replace(/\{\{([A-Z_]+)\}\}/g,(_,key)=>key==="CONTACT_ACTIONS_HTML"?contactActionsHtml:key==="MESSAGE_HTML"?escapeHtml(values[key]).replace(/\r?\n/g,"<br>"):escapeHtml(String(values[key]??"")));

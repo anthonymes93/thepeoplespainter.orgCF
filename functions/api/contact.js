@@ -17,7 +17,7 @@ export async function onRequestPost({request,env}){
   if(!message)return json({ok:false,error:"Please enter a message."},400);
   if(!email&&!phone)return json({ok:false,error:"Please provide an email or phone number."},400);
   if(!validEmail)return json({ok:false,error:"Please enter a valid email address."},400);
-  if(phone&&!/\\d{7,}/.test(dialablePhone))return json({ok:false,error:"Please enter a valid phone number, or leave the optional phone field blank."},400);
+  if(phone&&!/^[0-9]+$/.test(phone))return json({ok:false,error:"Please enter digits only in the phone number field, or leave it blank."},400);
   const token=clean(data.get("cf-turnstile-response"),4096);
   if(!token)return json({ok:false,error:"Please complete the spam protection check."},400);
   let verified;
